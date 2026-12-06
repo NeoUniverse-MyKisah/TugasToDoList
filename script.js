@@ -9,7 +9,21 @@ const STORAGE_KEY = "todo-tasks";
 // Data tugas
 let tasks = loadTasks();
 
-// ---------- Message ----------
+// ---------- localStorage ----------
+function loadTasks() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+// ---------- Pesan validasi ----------
 function showMessage(text) {
   message.textContent = text;
   taskInput.classList.toggle("invalid", text !== "");
@@ -51,7 +65,7 @@ function deleteTask(id) {
   renderTasks();
 }
 
-// ---------- Read ----------
+// ---------- Read (render daftar) ----------
 function renderTasks() {
   taskList.innerHTML = "";
 
@@ -101,5 +115,5 @@ taskInput.addEventListener("input", function () {
   if (taskInput.value.trim() !== "") showMessage("");
 });
 
-// Menampilkan data
+// Tampilkan data saat halaman dimuat
 renderTasks();
