@@ -1,34 +1,45 @@
-# Server To-Do dengan Express.js
-
-REST API sederhana untuk mengelola data to-do. Data disimpan di array sementara,
-jadi kembali ke awal setiap kali server di-restart.
-
-## Menjalankan
-
-```bash
-npm install
-node server.js
+# To-Do Fullstack (Frontend + Express)
+ 
+Website To-Do yang terhubung ke server Express. Semua data diambil dan disimpan di server
+(array sementara, kembali ke awal jika server di-restart). Frontend tidak lagi memakai
+array lokal maupun localStorage.
+ 
+## Struktur
+ 
 ```
-
-Server aktif di `http://localhost:3000`. Jika port sudah terpakai, ubah nilai `PORT`
-di `server.js` dan sesuaikan URL di Postman.
-
-## Endpoint
-
-| Method | URL              | Keterangan                         |
-|--------|------------------|------------------------------------|
-| GET    | `/api/todos`     | Mengambil seluruh to-do            |
-| POST   | `/api/todos`     | Menambah to-do baru (body: `text`) |
-
-POST dengan `text` kosong dibalas `400` dengan `success: false`.
-
-## Testing dengan Postman
-
-1. **GET**: method GET, URL `http://localhost:3000/api/todos`, klik Send.
-2. **POST**: method POST, URL yang sama. Tab Body, pilih raw, ubah tipe ke JSON, isi:
-   ```json
-   { "text": "Belajar CORS" }
+backend/      Server Express (server.js, package.json)
+frontend/     Website To-Do (index.html, style.css, script.js)
+screenshots/  Screenshot untuk pengumpulan (buat sendiri)
+```
+ 
+## Menjalankan
+ 
+1. Backend:
+   ```bash
+   cd backend
+   npm install
+   node server.js
    ```
-   Klik Send.
-3. Jalankan GET sekali lagi untuk memastikan data baru muncul.
-4. Screenshot GET dan POST (method, URL, dan respons harus kelihatan), simpan di folder `screenshots/`.
+   Server aktif di `http://localhost:3000`.
+2. Frontend: buka `frontend/index.html` lewat Live Server atau langsung di browser.
+ 
+## Endpoint
+ 
+| Method | URL                 | Keterangan                          |
+|--------|---------------------|-------------------------------------|
+| GET    | `/api/todos`        | Ambil seluruh to-do                 |
+| POST   | `/api/todos`        | Tambah to-do baru (body: `text`)    |
+| DELETE | `/api/todos/:id`    | Hapus to-do (404 jika id tidak ada) |
+ 
+## Alur frontend (State Sync)
+ 
+- Halaman dimuat -> `ambilTodos()` (GET) -> `tampilkan(data)`.
+- Form submit -> validasi -> `tambahTodo(teks)` (POST) -> jika berhasil `ambilTodos()`.
+- Klik Hapus -> `hapusTodo(id)` (DELETE) -> jika berhasil `ambilTodos()`.
+- `tampilkan()` selalu mengosongkan daftar sebelum merender ulang, jadi item tidak dobel.
+- Jika server mati, daftar menampilkan "Maaf, data gagal dimuat".
+ 
+## Deploy (opsional)
+ 
+Frontend yang sudah online hanya bisa mengakses backend yang juga online. Setelah backend
+di-deploy, ganti `API_URL` di `frontend/script.js` dengan URL backend tersebut.
